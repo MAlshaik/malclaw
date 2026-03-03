@@ -1,0 +1,113 @@
+{
+  "agents": {
+    "defaults": {
+      "maxConcurrent": 4,
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "1h"
+      },
+      "compaction": {
+        "mode": "safeguard",
+        "memoryFlush": {
+          "enabled": true,
+          "softThresholdTokens": 6000,
+          "prompt": "Session nearing compaction. Write current task state to memory file. Reply NO_REPLY."
+        }
+      },
+      "heartbeat": {
+        "every": "30m"
+      },
+      "sandbox": {
+        "browser": {
+          "enabled": false
+        }
+      }
+    }
+  },
+  "tools": {
+    "web": {
+      "search": {
+        "enabled": true,
+        "apiKey": "YOUR_BRAVE_SEARCH_KEY"
+      },
+      "fetch": {
+        "enabled": true
+      }
+    },
+    "sessions": {
+      "visibility": "all"
+    },
+    "exec": {
+      "security": "full",
+      "ask": "off"
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "channels": {
+    "discord": {
+      "enabled": true,
+      "token": "YOUR_DISCORD_TOKEN",
+      "groupPolicy": "open",
+      "streaming": "off",
+      "allowFrom": ["*"],
+      "guilds": {
+        "*": {
+          "channels": {
+            "*": {
+              "allow": true,
+              "requireMention": false
+            }
+          }
+        }
+      }
+    },
+    "telegram": {
+      "enabled": false,
+      "dmPolicy": "pairing",
+      "botToken": "YOUR_TELEGRAM_BOT_TOKEN",
+      "groupPolicy": "allowlist",
+      "streaming": "off"
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "YOUR_GATEWAY_TOKEN"
+    }
+  },
+  "plugins": {
+    "slots": {
+      "memory": "openclaw-mem0"
+    },
+    "entries": {
+      "discord": {
+        "enabled": true
+      },
+      "telegram": {
+        "enabled": false
+      },
+      "openclaw-mem0": {
+        "enabled": true,
+        "config": {
+          "apiKey": "YOUR_MEM0_API_KEY",
+          "autoRecall": true,
+          "autoCapture": true
+        }
+      }
+    }
+  },
+  "browser": {
+    "headless": true,
+    "profiles": {
+      "openclaw": {
+        "cdpPort": 18800
+      }
+    }
+  }
+}

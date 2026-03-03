@@ -1,0 +1,22 @@
+# secrets
+*.env
+*.env.*
+
+# personal files (use templates)
+workspace/USER.md
+workspace/IDENTITY.md
+workspace/memory/
+workspace/tasks/queue.json
+
+# openclaw state
+workspace/.openclaw/
+workspace/.clawhub/
+
+# media/screenshots
+*.png
+*.jpg
+*.jpeg
+!README.md
+
+# os
+.DS_Store

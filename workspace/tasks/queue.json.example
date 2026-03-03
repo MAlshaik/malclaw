@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "lastUpdatedBy": "manual",
+  "lastUpdatedAt": "2026-01-01T00:00:00Z",
+  "queue": [
+    {
+      "id": "T0",
+      "priority": 0,
+      "status": "queued",
+      "title": "example: set up project and run initial build"
+    },
+    {
+      "id": "T1",
+      "priority": 1,
+      "status": "queued",
+      "title": "example: implement user authentication"
+    }
+  ],
+  "note": "Add tasks with status 'queued'. The task runner picks them up automatically."
+}
